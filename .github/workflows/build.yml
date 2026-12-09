@@ -11,6 +11,10 @@ jobs:
         run: |
           unzip -q ChessAssistant.zip
           ls ChessAssistant
+      - name: Add JitPack repository
+        run: |
+          sed -i 's|repositories { google(); mavenCentral() }|repositories { google(); mavenCentral(); maven("https://jitpack.io") }|' ChessAssistant/settings.gradle.kts
+          grep -n jitpack ChessAssistant/settings.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
