@@ -15,6 +15,15 @@ jobs:
         run: |
           sed -i 's|repositories { google(); mavenCentral() }|repositories { google(); mavenCentral(); maven("https://jitpack.io") }|' ChessAssistant/settings.gradle.kts
           grep -n jitpack ChessAssistant/settings.gradle.kts
+      - name: Fix code
+        run: |
+          cd ChessAssistant
+          sed -i 's|implementation("org.tensorflow:tensorflow-lite:2.14.0")|implementation("org.tensorflow:tensorflow-lite:2.14.0")\n    implementation("androidx.activity:activity-ktx:1.9.0")|' app/build.gradle.kts
+          F=app/src/main/java/com/chessassistant/CaptureService.kt
+          sed -i 's|val r = rect ?: run { show("Tahta bulunamadi"); continue }|val r = rect; if (r == null) { show("Tahta bulunamadi"); continue }|' $F
+          sed -i 's|intent.getParcelableExtra|intent!!.getParcelableExtra|' $F
+          grep -n "androidx.activity" app/build.gradle.kts
+          grep -n "Tahta bulunamadi" $F
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
